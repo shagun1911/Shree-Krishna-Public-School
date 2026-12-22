@@ -1,62 +1,45 @@
-import React, { useState } from 'react';
-import { FaPhone, FaWhatsapp, FaEnvelope, FaTimes, FaCommentDots } from 'react-icons/fa';
+import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { FaWhatsapp } from 'react-icons/fa';
+import { FiPhone, FiArrowRight } from 'react-icons/fi';
+import { SITE } from '../data/site';
 
-const FloatingContact = () => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const contacts = [
-    {
-      icon: FaPhone,
-      label: 'Call Us',
-      href: 'tel:+918708275671',
-      color: 'bg-green-500 hover:bg-green-600',
-    },
-    {
-      icon: FaWhatsapp,
-      label: 'WhatsApp',
-      href: 'https://wa.me/918708275671',
-      color: 'bg-green-600 hover:bg-green-700',
-    },
-    {
-      icon: FaEnvelope,
-      label: 'Email',
-      href: 'mailto:skpsudairamsar@gmail.com',
-      color: 'bg-blue-500 hover:bg-blue-600',
-    },
-  ];
-
+// Phones: a fixed action bar at the bottom (thumb reach).
+// Desktop: a floating WhatsApp button.
+export default function FloatingContact() {
+  const { pathname } = useLocation();
+  if (pathname === '/login') return null;
+  const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hello, I would like to know about admissions at Shree Krishna Public School.')}`;
   return (
-    <div className="fixed bottom-6 right-6 z-50">
-      {/* Contact Options */}
-      {isOpen && (
-        <div className="absolute bottom-20 right-0 space-y-3 animate-fade-in-up">
-          {contacts.map((contact, index) => (
-            <a
-              key={index}
-              href={contact.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${contact.color} text-white px-4 py-3 rounded-full shadow-lg flex items-center space-x-3 transform hover:scale-105 transition-all whitespace-nowrap`}
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <contact.icon className="text-xl" />
-              <span className="font-medium">{contact.label}</span>
-            </a>
-          ))}
-        </div>
-      )}
-
-      {/* Main Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className={`w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-white text-2xl transform hover:scale-110 transition-all ${isOpen ? 'bg-red-500 hover:bg-red-600' : 'bg-blue-600 hover:bg-blue-700 pulse-glow'
-          }`}
-        aria-label={isOpen ? 'Close contact menu' : 'Open contact menu'}
+    <>
+      <nav
+        aria-label="Quick contact"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-900/10 bg-paper/95 backdrop-blur-xl md:hidden"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        {isOpen ? <FaTimes /> : <FaCommentDots />}
-      </button>
-    </div>
-  );
-};
+        <div className="grid h-16 grid-cols-3 gap-2 px-3 py-2">
+          <a href={`tel:${SITE.phone2}`} className="flex items-center justify-center gap-2 rounded-full border border-ink-900/15 text-sm font-semibold text-ink-950">
+            <FiPhone /> Call
+          </a>
+          <a href={wa} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-[#1f9d55] text-sm font-semibold text-white">
+            <FaWhatsapp size={18} /> WhatsApp
+          </a>
+          <Link to="/admissions#enquiry" className="flex items-center justify-center gap-1.5 rounded-full bg-gold-400 text-sm font-semibold text-ink-950">
+            Apply <FiArrowRight />
+          </Link>
+        </div>
+      </nav>
 
-export default FloatingContact;
+      <a
+        href={wa}
+        target="_blank"
+        rel="noreferrer"
+        className="fixed bottom-6 right-6 z-40 hidden h-14 items-center gap-2 rounded-full bg-[#1f9d55] pl-4 pr-5 text-white shadow-lift transition hover:-translate-y-0.5 md:flex"
+        aria-label="Chat with the school on WhatsApp"
+      >
+        <FaWhatsapp size={26} />
+        <span className="text-sm font-semibold">Chat with us</span>
+      </a>
+    </>
+  );
+}

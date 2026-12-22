@@ -1,84 +1,63 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
-  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
+    container: {
+      center: true,
+      padding: { DEFAULT: '1.25rem', md: '2rem' },
+      screens: { '2xl': '1240px' },
+    },
     extend: {
       colors: {
-        primary: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
+        // Deep royal navy taken from the school crest
+        ink: {
+          50: '#f2f5fb',
+          100: '#e3e9f5',
+          200: '#c3cfe8',
+          300: '#94a8d3',
+          400: '#5f79b6',
+          500: '#3d5a9c',
+          600: '#2c4682',
+          700: '#22376a',
+          800: '#1a2b55',
+          900: '#121f40',
+          950: '#0b142b',
         },
-        accent: {
-          50: '#fef3c7',
-          100: '#fde68a',
-          200: '#fcd34d',
-          300: '#fbbf24',
-          400: '#f59e0b',
-          500: '#d97706',
-          600: '#b45309',
+        // Antique gold for accents and hairlines
+        gold: {
+          50: '#fbf7ec',
+          100: '#f5ecd2',
+          200: '#ebd8a4',
+          300: '#dfc074',
+          400: '#d2a84f',
+          500: '#bf8f34',
+          600: '#a07228',
+          700: '#7f5822',
         },
+        ivory: '#faf7f0',
+        paper: '#fffdf8',
+        sand: '#f3eee3',
       },
       fontFamily: {
-        sans: ['Poppins', 'sans-serif'],
+        display: ['Fraunces', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
       },
-      animation: {
-        'fade-in': 'fadeIn 0.6s ease-in-out',
-        'fade-in-up': 'fadeInUp 0.6s ease-out',
-        'fade-in-down': 'fadeInDown 0.6s ease-out',
-        'slide-in-left': 'slideInLeft 0.6s ease-out',
-        'slide-in-right': 'slideInRight 0.6s ease-out',
-        'scale-in': 'scaleIn 0.5s ease-out',
-        'bounce-slow': 'bounce 2s infinite',
-        'float': 'float 3s ease-in-out infinite',
-        'subtle-zoom': 'subtleZoom 20s infinite alternate linear',
+      letterSpacing: {
+        eyebrow: '0.22em',
+      },
+      boxShadow: {
+        soft: '0 1px 2px rgba(18,31,64,.04), 0 8px 24px -12px rgba(18,31,64,.12)',
+        lift: '0 2px 4px rgba(18,31,64,.04), 0 24px 48px -20px rgba(18,31,64,.25)',
       },
       keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        fadeInUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        fadeInDown: {
-          '0%': { opacity: '0', transform: 'translateY(-20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        slideInLeft: {
-          '0%': { opacity: '0', transform: 'translateX(-30px)' },
-          '100%': { opacity: '1', transform: 'translateX(0)' },
-        },
-        slideInRight: {
-          '0%': { opacity: '0', transform: 'translateX(30px)' },
-          '100%': { opacity: '1', transform: 'translateX(0)' },
-        },
-        scaleIn: {
-          '0%': { opacity: '0', transform: 'scale(0.9)' },
-          '100%': { opacity: '1', transform: 'scale(1)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-20px)' },
-        },
-        subtleZoom: {
-          '0%': { transform: 'scale(1)' },
-          '100%': { transform: 'scale(1.1)' },
-        },
+        marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+        'fade-up': { from: { opacity: 0, transform: 'translateY(16px)' }, to: { opacity: 1, transform: 'none' } },
+      },
+      animation: {
+        marquee: 'marquee 45s linear infinite',
+        'fade-up': 'fade-up .8s cubic-bezier(.2,.7,.2,1) both',
       },
     },
   },
   plugins: [],
-}
+};

@@ -1,166 +1,69 @@
 import React from 'react';
-import Contact from '../components/Contact';
-import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaWhatsapp, FaClock } from 'react-icons/fa';
-import useScrollAnimation from '../hooks/useScrollAnimation';
+import { FiPhone, FiMail, FiClock } from 'react-icons/fi';
+import { FaWhatsapp, FaInstagram, FaFacebookF } from 'react-icons/fa';
+import { Reveal, SectionHeading, PageHero, useSeo } from '../components/ui';
+import { EnquiryForm, MapCard } from '../components/sections';
+import { CAMPUSES, SITE } from '../data/site';
 
-const ContactPage = () => {
-  const [headerRef, headerVisible] = useScrollAnimation({ threshold: 0.2 });
-
+export default function ContactPage() {
+  useSeo({
+    title: 'Contact Us',
+    description: `Call ${SITE.phoneDisplay} or ${SITE.phone2Display}, email ${SITE.email}, or visit Shree Krishna Public School in Udairamsar or LKPS English Academy in Gangashahar, Bikaner.`,
+    path: '/contact',
+  });
+  const ways = [
+    { icon: FiPhone, label: 'Admissions', value: SITE.phone2Display, href: `tel:${SITE.phone2}` },
+    { icon: FiPhone, label: 'School office', value: SITE.phoneDisplay, href: `tel:${SITE.phone}` },
+    { icon: FaWhatsapp, label: 'WhatsApp', value: 'Message the office', href: `https://wa.me/${SITE.whatsapp}` },
+    { icon: FiMail, label: 'Email', value: SITE.email, href: `mailto:${SITE.email}` },
+  ];
   return (
-    <div>
-      {/* Enhanced Hero Section */}
-      <section className="relative bg-gradient-to-br from-sky-900 via-blue-800 to-indigo-900 text-white pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: 'radial-gradient(circle at 20% 60%, white 1px, transparent 1px), radial-gradient(circle at 80% 50%, white 1px, transparent 1px)',
-            backgroundSize: '50px 50px'
-          }}></div>
+    <>
+      <PageHero
+        eyebrow="Contact"
+        title={<>We would love <em className="text-gold-300">to hear from you</em></>}
+        intro="Call, message or visit us. Our office is open Monday to Saturday, 8:00 AM to 4:00 PM."
+        image="/images/gallery/photo_2026-02-05 18.28.52.jpeg"
+      />
+      <section className="container py-14 md:py-28">
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+          {ways.map((w, i) => (
+            <Reveal key={w.label} delay={i * 60}>
+              <a href={w.href} target={w.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="card group flex h-full items-center gap-4 p-4 transition hover:-translate-y-1 hover:shadow-lift sm:block sm:p-7">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold-50 text-gold-600 ring-1 ring-gold-200 transition group-hover:bg-gold-400 group-hover:text-ink-950"><w.icon /></span>
+                <span className="min-w-0">
+                  <span className="block text-[11px] font-semibold uppercase tracking-eyebrow text-ink-900/50 sm:mt-6">{w.label}</span>
+                  <span className="mt-1 block break-all font-medium text-ink-950 sm:mt-2 sm:text-lg">{w.value}</span>
+                </span>
+              </a>
+            </Reveal>
+          ))}
         </div>
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-            {/* Left Content */}
-            <div className="text-center md:text-left animate-slide-in-left">
-              <div className="flex justify-center md:justify-start mb-6">
-                <img
-                  src="/logo.png"
-                  alt="SKPS Logo"
-                  className="w-24 h-24 md:w-32 md:h-32 object-contain animate-float"
-                />
-              </div>
-
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
-                Get In <span className="text-sky-400">Touch</span><br />
-                With Us
-              </h1>
-
-              <p className="text-lg md:text-xl text-sky-100 mb-6 leading-relaxed">
-                We'd love to hear from you. Reach out for admissions, queries, or just to say hello!
-              </p>
-
-              {/* Quick Contact Options */}
-              <div className="grid grid-cols-2 gap-3 mb-8 max-w-md mx-auto md:mx-0">
-                <a
-                  href="tel:+918708275671"
-                  className="bg-white/10 backdrop-blur-sm rounded-xl p-3 text-center hover:bg-white/20 transition-all group"
-                >
-                  <FaPhone className="text-2xl mx-auto mb-1 text-sky-400 group-hover:animate-bounce" />
-                  <div className="text-xs text-sky-200">Call Us</div>
-                </a>
-                <a
-                  href="mailto:skpsudairamsar@gmail.com"
-                  className="bg-white/10 backdrop-blur-sm rounded-xl p-3 text-center hover:bg-white/20 transition-all group"
-                >
-                  <FaEnvelope className="text-2xl mx-auto mb-1 text-sky-400 group-hover:animate-bounce" />
-                  <div className="text-xs text-sky-200">Email Us</div>
-                </a>
-                <a
-                  href="https://wa.me/918708275671"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-white/10 backdrop-blur-sm rounded-xl p-3 text-center hover:bg-white/20 transition-all group"
-                >
-                  <FaWhatsapp className="text-2xl mx-auto mb-1 text-sky-400 group-hover:animate-bounce" />
-                  <div className="text-xs text-sky-200">WhatsApp</div>
-                </a>
-                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3 text-center">
-                  <FaClock className="text-2xl mx-auto mb-1 text-sky-400" />
-                  <div className="text-xs text-sky-200">8 AM - 5 PM</div>
-                </div>
-              </div>
-
-              {/* Contact Info */}
-              <div className="space-y-3 mb-8 max-w-md mx-auto md:mx-0">
-                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3 flex items-center space-x-3">
-                  <FaPhone className="text-sky-400 text-xl" />
-                  <div className="text-left">
-                    <div className="text-xs text-sky-200">Phone</div>
-                    <div className="font-semibold">+918708275671</div>
-                  </div>
-                </div>
-                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3 flex items-center space-x-3">
-                  <FaMapMarkerAlt className="text-sky-400 text-xl" />
-                  <div className="text-left">
-                    <div className="text-xs text-sky-200">Location</div>
-                    <div className="font-semibold text-sm">W7QW+9G6, Udairamsar, Rajasthan 334402</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-                <a
-                  href="#contact-form"
-                  className="bg-sky-400 text-gray-900 px-6 py-3 rounded-full font-semibold hover:bg-sky-300 transition-all shadow-lg hover:shadow-xl transform hover:scale-105"
-                >
-                  💬 Send Message
-                </a>
-                <a
-                  href="#maps"
-                  className="bg-white/20 backdrop-blur-sm border-2 border-white text-white px-6 py-3 rounded-full font-semibold hover:bg-white/30 transition-all"
-                >
-                  📍 Get Directions
-                </a>
-              </div>
-            </div>
-
-            {/* Right Side - Image Grid */}
-            <div className="hidden md:block animate-slide-in-right">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-4">
-                  <img
-                    src="/images/school-building.png"
-                    alt="School Building"
-                    className="rounded-2xl shadow-2xl w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
-                  />
-                  <img
-                    src="/images/gallery/photo_2026-02-05 18.29.29.jpeg"
-                    alt="School Infrastructure"
-                    className="rounded-2xl shadow-2xl w-full h-32 object-cover hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="space-y-4 mt-8">
-                  <img
-                    src="/images/gallery/photo_2026-02-05 18.29.33.jpeg"
-                    alt="Campus View"
-                    className="rounded-2xl shadow-2xl w-full h-32 object-cover hover:scale-105 transition-transform duration-300"
-                  />
-                  <img
-                    src="/images/gallery/photo_2026-02-05 18.30.31.jpeg"
-                    alt="School Transport"
-                    className="rounded-2xl shadow-2xl w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-              </div>
-            </div>
+        <Reveal className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl bg-sand px-6 py-5 sm:flex-row sm:items-center">
+          <p className="flex items-center gap-3 text-ink-900/70"><FiClock className="text-gold-500" /> {SITE.hours}</p>
+          <div className="flex flex-wrap gap-2">
+            <a href={SITE.social.instagram} target="_blank" rel="noreferrer" className="btn-outline px-4 py-2"><FaInstagram /> SKPS</a>
+            <a href={SITE.social.instagramLkps} target="_blank" rel="noreferrer" className="btn-outline px-4 py-2"><FaInstagram /> LKPS</a>
+            <a href={SITE.social.facebook} target="_blank" rel="noreferrer" className="btn-outline px-4 py-2"><FaFacebookF /> Facebook</a>
           </div>
+        </Reveal>
+      </section>
 
-          {/* Feature Banner */}
-          <div className="mt-12 text-center animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-            <div className="inline-flex flex-wrap items-center justify-center gap-4 bg-sky-400 text-gray-900 px-6 py-3 rounded-full font-bold shadow-lg">
-              <span>📞 Quick Response</span>
-              <span className="hidden sm:inline">•</span>
-              <span>🗺️ Easy to Locate</span>
-              <span className="hidden sm:inline">•</span>
-              <span>🤝 Always Available</span>
-            </div>
+      <section className="bg-paper py-14 md:py-28">
+        <div className="container grid gap-8 lg:gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHeading eyebrow="Send a message" title="Admission enquiry" intro="Fill this in and it opens WhatsApp with your details, ready to send to our office." />
           </div>
-        </div>
-
-        {/* Wave Divider */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white" />
-          </svg>
+          <div className="lg:col-span-8"><EnquiryForm /></div>
         </div>
       </section>
 
-      <div id="contact-form">
-        <Contact />
-      </div>
-    </div>
+      <section className="container py-14 md:py-28">
+        <SectionHeading eyebrow="Visit" title="Our two campuses" />
+        <div className="mt-8 md:mt-12 grid gap-8 lg:grid-cols-2">
+          {CAMPUSES.map((c) => <MapCard key={c.id} campus={c} />)}
+        </div>
+      </section>
+    </>
   );
-};
-
-export default ContactPage;
+}

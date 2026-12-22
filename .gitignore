@@ -39,3 +39,6 @@ lerna-debug.log*
 
 # Documentation files (Markdown)
 *.md
+
+# Claude Code local settings
+.claude/

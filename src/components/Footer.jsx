@@ -1,253 +1,99 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import {
-  FaFacebook,
-  FaInstagram,
-  FaPhone,
-  FaEnvelope,
-  FaMapMarkerAlt,
-  FaArrowUp,
-  FaHeart
-} from 'react-icons/fa';
+import { FiPhone, FiMail, FiMapPin, FiClock } from 'react-icons/fi';
+import { FaInstagram, FaFacebookF, FaWhatsapp } from 'react-icons/fa';
+import { Brand } from './Header';
+import { CAMPUSES, SITE } from '../data/site';
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
-  const [showScrollTop, setShowScrollTop] = useState(false);
+const COLS = [
+  {
+    title: 'School',
+    links: [
+      ['About us', '/about'],
+      ['Our story', '/about#story'],
+      ['Leadership', '/about#leadership'],
+      ['Achievements', '/achievements'],
+      ['Faculty', '/faculty'],
+    ],
+  },
+  {
+    title: 'Families',
+    links: [
+      ['Admissions', '/admissions'],
+      ['Facilities', '/facilities'],
+      ['Transport', '/transport'],
+      ['Events', '/events'],
+      ['Gallery', '/gallery'],
+      ...(SITE.loginLive ? [['Login', '/login']] : []),
+    ],
+  },
+];
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowScrollTop(window.scrollY > 300);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  };
-
-  const quickLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'About Us', href: '/about' },
-    { name: 'Campuses', href: '/campuses' },
-    { name: 'Facilities', href: '/facilities' },
-  ];
-
-  const importantLinks = [
-    { name: 'Achievements', href: '/achievements' },
-    { name: 'Admissions', href: '/admissions' },
-    { name: 'Gallery', href: '/gallery' },
-    { name: 'Events', href: '/events' },
-    { name: 'Faculty', href: '/faculty' },
-    { name: 'Contact Us', href: '/contact' },
-    { name: 'SKPS Udairamsar', href: '/shree-krishna-public-school-udairamsar' },
-    { name: 'LKPS Bikaner', href: '/little-krishna-public-school-bikaner' },
-  ];
-
-  const socialLinks = [
-    {
-      icon: FaInstagram,
-      url: 'https://www.instagram.com/shree_krishna_publicudairamsar/',
-      color: 'hover:bg-gradient-to-br hover:from-purple-600 hover:via-pink-600 hover:to-orange-500',
-      bgColor: 'bg-gradient-to-br from-purple-500/20 via-pink-500/20 to-orange-500/20',
-      label: 'Shree Krishna Public School Instagram',
-      badge: 'SKPS'
-    },
-    {
-      icon: FaInstagram,
-      url: 'https://www.instagram.com/little_krishna_public_school_/',
-      color: 'hover:bg-gradient-to-br hover:from-yellow-500 hover:via-orange-500 hover:to-red-500',
-      bgColor: 'bg-gradient-to-br from-yellow-500/20 via-orange-500/20 to-red-500/20',
-      label: 'LKPS English Academy Instagram',
-      badge: 'LKPS'
-    },
-    {
-      icon: FaFacebook,
-      url: 'https://www.facebook.com/skpsudairamsar/',
-      color: 'hover:bg-blue-600',
-      bgColor: 'bg-blue-500/20',
-      label: 'Facebook'
-    },
-  ];
-
+export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white relative">
-      {/* Main Footer */}
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* About Section */}
-          <div className="animate-fade-in-up">
-            <div className="flex items-center space-x-3 mb-4">
-              <img
-                src="/logo.png"
-                alt="Shree Krishna Public School Logo"
-                className="w-16 h-16 object-contain"
-              />
-              <div>
-                <h3 className="text-xl font-bold">Shree Krishna</h3>
-                <p className="text-sm text-gray-400">Public School</p>
-                <p className="text-xs text-gray-500">Since 2004</p>
-              </div>
-            </div>
-            <p className="text-gray-400 mb-4 leading-relaxed">
-              Quality education at Udairamsar. Nurturing young minds with values, excellence, and holistic development.
+    <footer className="relative overflow-hidden bg-ink-950 text-white/70">
+      <div className="grain absolute inset-0 opacity-50" aria-hidden />
+      <div className="container relative pt-14 md:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pb-12 md:pb-16 lg:grid-cols-12 lg:gap-12">
+          <div className="col-span-2 lg:col-span-4">
+            <Brand light />
+            <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/60">
+              Quality education since {SITE.founded}, where values come before money and learning comes before everything.
             </p>
-            <div className="space-y-3">
-              <p className="text-xs text-gray-400 font-semibold">Follow Us:</p>
-              <div className="flex flex-wrap gap-3">
-                {socialLinks.map((social, index) => (
-                  <div key={index} className="relative group">
-                    <a
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.label}
-                      title={social.label}
-                      className={`relative w-12 h-12 ${social.bgColor} rounded-full flex items-center justify-center ${social.color} text-white transition-all transform hover:scale-110 shadow-lg hover:shadow-xl`}
-                    >
-                      <social.icon className="text-xl" />
-                      {social.badge && (
-                        <span className="absolute -bottom-1 -right-1 text-[8px] font-bold bg-gray-900 text-white px-1.5 py-0.5 rounded-full border border-gray-700">
-                          {social.badge}
-                        </span>
-                      )}
-                    </a>
-                    {/* Tooltip */}
-                    <span className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-gray-800 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                      {social.label}
-                    </span>
-                  </div>
+            <div className="mt-6 flex gap-3">
+              {[
+                [SITE.social.instagram, FaInstagram, 'SKPS on Instagram'],
+                [SITE.social.instagramLkps, FaInstagram, 'LKPS English Academy on Instagram'],
+                [SITE.social.facebook, FaFacebookF, 'SKPS on Facebook'],
+                [`https://wa.me/${SITE.whatsapp}`, FaWhatsapp, 'WhatsApp the school office'],
+              ].map(([href, Icon, label]) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-gold-400 hover:text-gold-300">
+                  <Icon />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {COLS.map((col) => (
+            <div key={col.title} className="lg:col-span-2">
+              <h3 className="font-sans text-[11px] font-semibold uppercase tracking-eyebrow text-gold-300">{col.title}</h3>
+              <ul className="mt-4 space-y-1 text-[15px] md:mt-5 md:space-y-3">
+                {col.links.map(([label, to]) => (
+                  <li key={to}><Link to={to} className="inline-block py-1.5 hover:text-white md:py-0">{label}</Link></li>
                 ))}
-              </div>
-              <div className="flex items-center gap-2 text-xs text-gray-500">
-                <span className="flex items-center">
-                  <span className="w-2 h-2 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 mr-1"></span>
-                  Main Campus
-                </span>
-                <span>•</span>
-                <span className="flex items-center">
-                  <span className="w-2 h-2 rounded-full bg-gradient-to-br from-yellow-500 to-orange-500 mr-1"></span>
-                  LKPS English Academy
-                </span>
-              </div>
+              </ul>
             </div>
-          </div>
+          ))}
 
-          {/* Quick Links */}
-          <div className="animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-            <h4 className="text-lg font-bold mb-4 text-accent-300">Quick Links</h4>
-            <ul className="space-y-2">
-              {quickLinks.map((link, index) => (
-                <li key={index}>
-                  <Link
-                    to={link.href}
-                    className="text-gray-400 hover:text-white transition-colors flex items-center group"
-                  >
-                    <span className="mr-2 text-accent-400 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-                    {link.name}
-                  </Link>
-                </li>
+          <div className="col-span-2 lg:col-span-4">
+            <h3 className="font-sans text-[11px] font-semibold uppercase tracking-eyebrow text-gold-300">Visit us</h3>
+            <div className="mt-5 space-y-4 text-[15px]">
+              {CAMPUSES.map((c) => (
+                <Link key={c.id} to={c.page} className="flex gap-3 hover:text-white">
+                  <FiMapPin className="mt-1 shrink-0 text-gold-400" />
+                  <span>
+                    <span className="block font-medium text-white">{c.name}</span>
+                    <span className="text-white/55">{c.address}</span>
+                  </span>
+                </Link>
               ))}
-            </ul>
-          </div>
-
-          {/* Important Links */}
-          <div className="animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            <h4 className="text-lg font-bold mb-4 text-accent-300">Important Links</h4>
-            <ul className="space-y-2">
-              {importantLinks.map((link, index) => (
-                <li key={index}>
-                  <Link
-                    to={link.href}
-                    className="text-gray-400 hover:text-white transition-colors flex items-center group"
-                  >
-                    <span className="mr-2 text-accent-400 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div className="animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-            <h4 className="text-lg font-bold mb-6 text-accent-300">Contact Us</h4>
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <FaMapMarkerAlt className="text-accent-400 text-base flex-shrink-0 mt-1" />
-                <div className="text-gray-400 text-sm leading-relaxed">
-                  <p className="font-semibold text-white mb-1">Main Campus:</p>
-                  <p className="leading-relaxed">W7QW+9G6, Udairamsar, Rajasthan 334402</p>
-                </div>
+              <div className="flex flex-wrap gap-x-6">
+                <a href={`tel:${SITE.phone}`} className="flex min-h-[44px] items-center gap-3 hover:text-white"><FiPhone className="text-gold-400" /> {SITE.phoneDisplay}</a>
+                <a href={`tel:${SITE.phone2}`} className="flex min-h-[44px] items-center gap-3 hover:text-white"><FiPhone className="text-gold-400" /> {SITE.phone2Display}</a>
               </div>
-              <div className="flex items-start gap-3">
-                <FaMapMarkerAlt className="text-accent-400 text-base flex-shrink-0 mt-1" />
-                <div className="text-gray-400 text-sm leading-relaxed">
-                  <p className="font-semibold text-white mb-1">LKPS English Academy:</p>
-                  <p className="leading-relaxed">C-115 Vyapaar Nagar Gangashahar Bikaner</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <FaPhone className="text-accent-400 text-base flex-shrink-0 mt-0.5" />
-                <a href="tel:+918708275671" className="text-gray-400 hover:text-white transition text-sm leading-relaxed">
-                  8708275671
-                </a>
-              </div>
-              <div className="flex items-start gap-3">
-                <FaEnvelope className="text-accent-400 text-base flex-shrink-0 mt-0.5" />
-                <a href="mailto:skpsudairamsar@gmail.com" className="text-gray-400 hover:text-white transition text-sm break-all leading-relaxed">
-                  skpsudairamsar@gmail.com
-                </a>
-              </div>
+              <a href={`mailto:${SITE.email}`} className="flex min-h-[44px] items-center gap-3 break-all hover:text-white"><FiMail className="text-gold-400" /> {SITE.email}</a>
+              <p className="flex items-center gap-3"><FiClock className="text-gold-400" /> {SITE.hours}</p>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-gray-800">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div className="text-gray-400 text-sm text-center md:text-left">
-              © {currentYear} Shree Krishna Public School. All rights reserved.
-            </div>
-            <div className="text-gray-400 text-sm flex items-center">
-              Made with <FaHeart className="text-red-500 mx-2 animate-pulse" /> for Education
-            </div>
-          </div>
+        <div className="hairline opacity-40" />
+        <div className="flex flex-col gap-3 py-8 text-[13px] text-white/45 md:flex-row md:items-center md:justify-between">
+          <p>© {new Date().getFullYear()} {SITE.name}, Udairamsar, Bikaner. All rights reserved.</p>
+          <p>RBSE affiliated · Two campuses in Bikaner, Rajasthan</p>
         </div>
-      </div>
-
-      {/* Scroll to Top Button */}
-      {showScrollTop && (
-        <button
-          onClick={scrollToTop}
-          className="fixed bottom-8 right-8 w-12 h-12 bg-gradient-accent rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transform hover:scale-110 transition-all z-40 pulse-glow animate-fade-in"
-          aria-label="Scroll to top"
-        >
-          <FaArrowUp className="text-white" />
-        </button>
-      )}
-
-      {/* Decorative Wave */}
-      <div className="absolute top-0 left-0 w-full overflow-hidden leading-none">
-        <svg
-          className="relative block w-full h-12"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 1200 120"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
-            className="fill-white"
-          ></path>
-        </svg>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

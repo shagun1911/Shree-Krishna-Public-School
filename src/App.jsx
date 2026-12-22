@@ -1,42 +1,36 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { Suspense, lazy } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { SITE } from './data/site';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import FloatingContact from './components/FloatingContact';
 import ScrollToTop from './components/ScrollToTop';
-import ScrollProgress from './components/ScrollProgress';
-import { initEmailJS } from './services/emailService';
-
-// Pages
 import Home from './pages/Home';
-import AboutPage from './pages/AboutPage';
-import CampusesPage from './pages/CampusesPage';
-import FacilitiesPage from './pages/FacilitiesPage';
-import AdmissionsPage from './pages/AdmissionsPage';
-import GalleryPage from './pages/GalleryPage';
-import EventsPage from './pages/EventsPage';
-import FacultyPage from './pages/FacultyPage';
-import ContactPage from './pages/ContactPage';
-import TransportPage from './pages/TransportPage';
-import AchievementsPage from './pages/AchievementsPage';
-import ShreeKrishnaUdairamsarPage from './pages/ShreeKrishnaUdairamsarPage';
-import LittleKrishnaBikanerPage from './pages/LittleKrishnaBikanerPage';
-import NotFound from './pages/NotFound';
 
-function App() {
-  useEffect(() => {
-    // Initialize EmailJS when app loads
-    initEmailJS();
-  }, []);
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const CampusesPage = lazy(() => import('./pages/CampusesPage'));
+const FacilitiesPage = lazy(() => import('./pages/FacilitiesPage'));
+const AdmissionsPage = lazy(() => import('./pages/AdmissionsPage'));
+const GalleryPage = lazy(() => import('./pages/GalleryPage'));
+const EventsPage = lazy(() => import('./pages/EventsPage'));
+const FacultyPage = lazy(() => import('./pages/FacultyPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const TransportPage = lazy(() => import('./pages/TransportPage'));
+const AchievementsPage = lazy(() => import('./pages/AchievementsPage'));
+const ShreeKrishnaUdairamsarPage = lazy(() => import('./pages/ShreeKrishnaUdairamsarPage'));
+const LittleKrishnaBikanerPage = lazy(() => import('./pages/LittleKrishnaBikanerPage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
+const Fallback = () => <div className="min-h-[70vh] bg-ink-950" />;
+
+export default function App() {
   return (
     <Router>
       <ScrollToTop />
-      <ScrollProgress />
-      <div className="min-h-screen bg-gray-50 overflow-x-hidden">
-
-        <Header />
-        <main id="main-content" className="overflow-x-hidden">
+      <Header />
+      <main id="main-content" className="overflow-x-clip">
+        <Suspense fallback={<Fallback />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<AboutPage />} />
@@ -49,20 +43,15 @@ function App() {
             <Route path="/faculty" element={<FacultyPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/transport" element={<TransportPage />} />
-
-            {/* SEO Optimized Campus Pages */}
+            <Route path="/login" element={SITE.loginLive ? <LoginPage /> : <Navigate to="/" replace />} />
             <Route path="/shree-krishna-public-school-udairamsar" element={<ShreeKrishnaUdairamsarPage />} />
             <Route path="/little-krishna-public-school-bikaner" element={<LittleKrishnaBikanerPage />} />
-
-            {/* 404 Page */}
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </main>
-        <Footer />
-        <FloatingContact />
-      </div>
+        </Suspense>
+      </main>
+      <Footer />
+      <FloatingContact />
     </Router>
   );
 }
-
-export default App;
