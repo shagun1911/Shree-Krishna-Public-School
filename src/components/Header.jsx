@@ -21,7 +21,13 @@ export function Brand({ light = false, compact = false }) {
 }
 
 function LoginLink({ className, onClick }) {
-  if (!SITE.loginLive) return null;
+  if (SITE.loginLive) {
+    return (
+      <a href={SITE.loginHref} className={className} onClick={onClick}>
+        <FiLogIn /> Login
+      </a>
+    );
+  }
   return (
     <Link to="/login" className={className} onClick={onClick}>
       <FiLogIn /> Login
@@ -139,7 +145,7 @@ export default function Header() {
               )}
             </div>
           ))}
-          <div className={`mt-8 grid gap-3 ${SITE.loginLive ? 'grid-cols-2' : ''}`}>
+          <div className="mt-8 grid grid-cols-2 gap-3">
             <LoginLink className="btn-outline" />
             <Link to="/admissions#enquiry" className="btn-gold">Apply <FiArrowRight /></Link>
           </div>

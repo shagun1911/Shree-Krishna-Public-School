@@ -1,6 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { SITE } from './data/site';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import FloatingContact from './components/FloatingContact';
@@ -43,7 +42,7 @@ export default function App() {
             <Route path="/faculty" element={<FacultyPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/transport" element={<TransportPage />} />
-            <Route path="/login" element={SITE.loginLive ? <LoginPage /> : <Navigate to="/" replace />} />
+            <Route path="/login" element={<LoginPage />} />
             <Route path="/shree-krishna-public-school-udairamsar" element={<ShreeKrishnaUdairamsarPage />} />
             <Route path="/little-krishna-public-school-bikaner" element={<LittleKrishnaBikanerPage />} />
             <Route path="*" element={<NotFound />} />

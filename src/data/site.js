@@ -18,12 +18,12 @@ export const SITE = {
   whatsapp: '918708275671',
   hours: 'Monday – Saturday, 8:00 AM – 4:00 PM',
   admissionsYear: '2026-27',
-  // Set VITE_APP_URL (e.g. https://app.shreekrishnaschools.com) and
-  // VITE_API_URL (e.g. https://api.shreekrishnaschools.com) when the platform
-  // goes live. Until both are set, every Login button is hidden and /login
-  // redirects to the homepage.
-  appUrl: import.meta.env.VITE_APP_URL || '',
-  loginLive: Boolean(import.meta.env.VITE_APP_URL && import.meta.env.VITE_API_URL),
+  // Set VITE_APP_URL (e.g. https://app.shreekrishnaschools.com) once the app
+  // server is live: every Login button then opens the app's sign-in page.
+  // Until then the Login buttons open /login here, which says login is opening soon.
+  appUrl: (import.meta.env.VITE_APP_URL || '').replace(/\/$/, ''),
+  get loginLive() { return Boolean(this.appUrl); },
+  get loginHref() { return this.appUrl ? `${this.appUrl}/login` : '/login'; },
   social: {
     facebook: 'https://www.facebook.com/skpsudairamsar/',
     instagram: 'https://www.instagram.com/shreekrishnapublicschool/',

@@ -52,7 +52,7 @@ export default function ContactPage() {
       <section className="bg-paper py-14 md:py-28">
         <div className="container grid gap-8 lg:gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading eyebrow="Send a message" title="Admission enquiry" intro="Fill this in and it opens WhatsApp with your details, ready to send to our office." />
+            <SectionHeading eyebrow="Send a message" title="Admission enquiry" intro="Fill this in and press send. It goes straight to our office, and we call you back." />
           </div>
           <div className="lg:col-span-8"><EnquiryForm /></div>
         </div>

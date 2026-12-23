@@ -52,10 +52,16 @@ export default {
       keyframes: {
         marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
         'fade-up': { from: { opacity: 0, transform: 'translateY(16px)' }, to: { opacity: 1, transform: 'none' } },
+        'dd-in': { from: { opacity: 0, transform: 'translateY(-4px) scale(.98)' }, to: { opacity: 1, transform: 'none' } },
+        'dd-fade': { from: { opacity: 0 }, to: { opacity: 1 } },
+        'dd-sheet': { from: { transform: 'translateY(100%)' }, to: { transform: 'none' } },
       },
       animation: {
         marquee: 'marquee 45s linear infinite',
         'fade-up': 'fade-up .8s cubic-bezier(.2,.7,.2,1) both',
+        'dd-in': 'dd-in .14s ease-out both',
+        'dd-fade': 'dd-fade .2s ease-out both',
+        'dd-sheet': 'dd-sheet .28s cubic-bezier(.2,.8,.2,1) both',
       },
     },
   },

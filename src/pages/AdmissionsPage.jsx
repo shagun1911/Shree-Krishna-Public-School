@@ -43,7 +43,7 @@ export default function AdmissionsPage() {
       <section id="enquiry" className="bg-paper py-14 md:py-28">
         <div className="container grid gap-8 lg:gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading eyebrow="Enquiry" title="Tell us about your child" intro="Fill this in and press send. It opens WhatsApp with your details ready for our office." />
+            <SectionHeading eyebrow="Enquiry" title="Tell us about your child" intro="Fill this in and press send. It goes straight to our office, and we call you back." />
             <Reveal className="mt-6 space-y-1 text-[15px] text-ink-900/70 md:mt-10">
               <a href={`tel:${SITE.phone2}`} className="flex min-h-[44px] items-center gap-3 hover:text-ink-950"><FiPhone className="text-gold-500" /> {SITE.phone2Display} <span className="text-ink-900/45">Admissions</span></a>
               <a href={`tel:${SITE.phone}`} className="flex min-h-[44px] items-center gap-3 hover:text-ink-950"><FiPhone className="text-gold-500" /> {SITE.phoneDisplay} <span className="text-ink-900/45">Office</span></a>

@@ -24,7 +24,7 @@ const COLS = [
       ['Transport', '/transport'],
       ['Events', '/events'],
       ['Gallery', '/gallery'],
-      ...(SITE.loginLive ? [['Login', '/login']] : []),
+      ['Login', SITE.loginHref],
     ],
   },
 ];
@@ -60,7 +60,9 @@ export default function Footer() {
               <h3 className="font-sans text-[11px] font-semibold uppercase tracking-eyebrow text-gold-300">{col.title}</h3>
               <ul className="mt-4 space-y-1 text-[15px] md:mt-5 md:space-y-3">
                 {col.links.map(([label, to]) => (
-                  <li key={to}><Link to={to} className="inline-block py-1.5 hover:text-white md:py-0">{label}</Link></li>
+                  <li key={to}>{to.startsWith('http')
+                    ? <a href={to} className="inline-block py-1.5 hover:text-white md:py-0">{label}</a>
+                    : <Link to={to} className="inline-block py-1.5 hover:text-white md:py-0">{label}</Link>}</li>
                 ))}
               </ul>
             </div>

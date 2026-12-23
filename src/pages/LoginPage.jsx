@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiEye, FiEyeOff, FiArrowRight, FiPhone, FiLock, FiUser } from 'react-icons/fi';
 import { useSeo } from '../components/ui';
@@ -11,7 +11,6 @@ import { SITE } from '../data/site';
 // explains that online login is not open yet.
 const API = import.meta.env.VITE_API_URL || '';
 const DASHBOARD = {
-  super_admin: '/admin',
   admin: '/admin',
   teacher: '/teacher',
   student: '/student', // parents share the student login
@@ -19,6 +18,10 @@ const DASHBOARD = {
 
 export default function LoginPage() {
   useSeo({ title: 'Login', description: 'One login for students, parents and teachers of Shree Krishna Public School.', path: '/login' });
+  // Once the app is live there is one sign-in page: the app's own.
+  useEffect(() => {
+    if (SITE.appUrl) window.location.replace(SITE.loginHref);
+  }, []);
   const [loginId, setLoginId] = useState('');
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);

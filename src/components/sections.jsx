@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { FiArrowRight, FiArrowUpRight, FiMapPin, FiPlus, FiMinus, FiCheck, FiPhone, FiX, FiMaximize2, FiChevronDown } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import { Img, Reveal, SectionHeading } from './ui';
+import Dropdown from './Dropdown';
 import {
   ACHIEVERS, BOARD_TOPPERS, CAMPUSES, FAQS, LEADERS, PRINCIPAL_MESSAGE, RESULT_2026, SITE, STORY,
 } from '../data/site';
@@ -390,51 +391,86 @@ export function MapCard({ campus }) {
   );
 }
 
-/* ---------- Enquiry form: opens WhatsApp with the details filled in ---------- */
-const CLASSES = ['Pre-Nursery', 'Nursery', 'KG', ...Array.from({ length: 12 }, (_, i) => `Class ${i + 1}`)];
+/* ---------- Enquiry form: emails the details to the school office ---------- */
+const CLASS_LIST = {
+  udairamsar: ['Nursery', 'LKG', 'UKG', ...Array.from({ length: 12 }, (_, i) => `Class ${i + 1}`)],
+  lkps: ['Pre-Nursery', 'Nursery', 'LKG', 'UKG', ...Array.from({ length: 5 }, (_, i) => `Class ${i + 1}`)],
+};
+const stageOf = (c) => {
+  const n = Number(c.replace('Class ', ''));
+  if (!n) return 'Pre-primary';
+  if (n <= 5) return 'Primary · Class 1 to 5';
+  if (n <= 8) return 'Middle · Class 6 to 8';
+  if (n <= 10) return 'Secondary · Class 9 and 10';
+  return 'Senior secondary · Class 11 and 12';
+};
 
 export function EnquiryForm() {
-  const [f, setF] = useState({ parent: '', child: '', grade: '', campus: 'udairamsar', phone: '', note: '' });
+  const [f, setF] = useState({ parent: '', child: '', grade: '', campus: 'udairamsar', phone: '', note: '', website: '' });
   const [err, setErr] = useState('');
-  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(null); // 'email' | 'whatsapp'
+  const startedAt = useRef(Date.now());
   const box = useRef(null);
   const up = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const classOptions = CLASS_LIST[f.campus].map((c) => ({ value: c, label: c, group: stageOf(c) }));
   useEffect(() => {
     if (sent) box.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, [sent]);
 
-  const submit = (e) => {
+  const digits = f.phone.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
+  const campus = CAMPUSES.find((c) => c.id === f.campus);
+  const whatsappText = () => [
+    'Admission enquiry (website)',
+    `Parent: ${f.parent.trim()}`,
+    `Child: ${f.child.trim()}`,
+    `Class: ${f.grade}`,
+    `Campus: ${campus.name}, ${campus.place}`,
+    `Mobile: ${digits}`,
+    f.note.trim() && `Message: ${f.note.trim()}`,
+  ].filter(Boolean).join('\n');
+  const openWhatsApp = () => {
+    window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(whatsappText())}`, '_blank', 'noopener');
+    setSent('whatsapp');
+  };
+
+  const submit = async (e) => {
     e.preventDefault();
-    const digits = f.phone.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
+    if (busy) return;
     if (!f.parent.trim() || !f.child.trim() || !f.grade) return setErr('Please fill in your name, your child’s name and the class.');
     if (!/^[6-9]\d{9}$/.test(digits)) return setErr('Please enter a valid 10-digit mobile number.');
     setErr('');
-    const campus = CAMPUSES.find((c) => c.id === f.campus);
-    const text = [
-      'Admission enquiry (website)',
-      `Parent: ${f.parent.trim()}`,
-      `Child: ${f.child.trim()}`,
-      `Class: ${f.grade}`,
-      `Campus: ${campus.name}, ${campus.place}`,
-      `Mobile: ${digits}`,
-      f.note.trim() && `Message: ${f.note.trim()}`,
-    ].filter(Boolean).join('\n');
-    window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    setSent(true);
+    setBusy(true);
+    try {
+      const res = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...f, phone: digits, startedAt: startedAt.current }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) return setSent('email');
+      if (res.status === 400 || res.status === 429) return setErr(data.message || 'Please check the details.');
+      setErr('fallback');
+    } catch {
+      setErr('fallback');
+    } finally {
+      setBusy(false);
+    }
   };
 
   if (sent) {
     return (
-      <div ref={box} className="card p-8 text-center md:p-12">
+      <div ref={box} className="card p-8 text-center md:p-12" role="status">
         <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gold-100 text-gold-700"><FiCheck size={26} /></span>
-        <h3 className="mt-6 text-2xl font-medium text-ink-950">Thank you, {f.parent.split(' ')[0]}</h3>
+        <h3 className="mt-6 text-2xl font-medium text-ink-950">Thank you, {f.parent.trim().split(' ')[0]}</h3>
         <p className="mx-auto mt-3 max-w-md text-ink-900/65">
-          WhatsApp has opened with your details. Press send there and our office will reply soon.
-          If it did not open, call us on {SITE.phone2Display}.
+          {sent === 'email'
+            ? <>Your enquiry for {f.child.trim().split(' ')[0]} ({f.grade}) has reached our office. We will call you on <span className="font-medium text-ink-950 whitespace-nowrap">{digits.slice(0, 5)} {digits.slice(5)}</span> soon, usually within one working day.</>
+            : <>WhatsApp has opened with your details. Press send there and our office will reply soon. If it did not open, call us on {SITE.phone2Display}.</>}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href={`tel:${SITE.phone2}`} className="btn-primary"><FiPhone /> Call the office</a>
-          <button type="button" onClick={() => setSent(false)} className="btn-outline">Edit details</button>
+          <button type="button" onClick={() => { setSent(null); startedAt.current = Date.now(); setF({ ...f, child: '', grade: '', note: '' }); }} className="btn-outline">Send another</button>
         </div>
       </div>
     );
@@ -442,32 +478,32 @@ export function EnquiryForm() {
 
   return (
     <form onSubmit={submit} className="card p-5 md:p-10" noValidate>
+      {/* Hidden from people; bots fill it in. */}
+      <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden>
+        <label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={up('website')} /></label>
+      </div>
       <div className="grid gap-5 md:grid-cols-2">
         <label className="block">
           <span className="label">Parent’s name</span>
-          <input className="field" value={f.parent} onChange={up('parent')} autoComplete="name" />
+          <input className="field" value={f.parent} onChange={up('parent')} autoComplete="name" maxLength={80} />
         </label>
         <label className="block">
           <span className="label">Mobile number</span>
-          <input className="field" value={f.phone} onChange={up('phone')} inputMode="tel" autoComplete="tel" placeholder="10-digit mobile" />
-        </label>
-        <label className="block">
-          <span className="label">Child’s name</span>
-          <input className="field" value={f.child} onChange={up('child')} />
-        </label>
-        <label className="block">
-          <span className="label">Class for admission</span>
-          <select className="field" value={f.grade} onChange={up('grade')}>
-            <option value="">Select a class</option>
-            {CLASSES.map((c) => <option key={c}>{c}</option>)}
-          </select>
+          <input className="field" value={f.phone} onChange={up('phone')} type="tel" inputMode="tel" autoComplete="tel" placeholder="10-digit mobile" maxLength={16} />
         </label>
         <fieldset className="md:col-span-2">
           <legend className="label">Campus</legend>
           <div className="grid gap-3 sm:grid-cols-2">
             {CAMPUSES.map((c) => (
               <label key={c.id} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${f.campus === c.id ? 'border-gold-400 bg-gold-50' : 'border-ink-900/10 bg-white hover:border-ink-900/25'}`}>
-                <input type="radio" name="campus" value={c.id} checked={f.campus === c.id} onChange={up('campus')} className="mt-1 accent-[#bf8f34]" />
+                <input
+                  type="radio"
+                  name="campus"
+                  value={c.id}
+                  checked={f.campus === c.id}
+                  onChange={() => setF({ ...f, campus: c.id, grade: CLASS_LIST[c.id].includes(f.grade) ? f.grade : '' })}
+                  className="mt-1 accent-[#bf8f34]"
+                />
                 <span>
                   <span className="block font-medium text-ink-950">{c.name}</span>
                   <span className="text-sm text-ink-900/55">{c.place} · {c.classes}</span>
@@ -476,15 +512,38 @@ export function EnquiryForm() {
             ))}
           </div>
         </fieldset>
+        <label className="block">
+          <span className="label">Child’s name</span>
+          <input className="field" value={f.child} onChange={up('child')} maxLength={80} />
+        </label>
+        <div>
+          <span className="label" id="enquiry-class-label">Class for admission</span>
+          <Dropdown
+            id="enquiry-class"
+            value={f.grade}
+            onChange={(grade) => setF({ ...f, grade })}
+            options={classOptions}
+            placeholder="Select a class"
+            label={`Class at ${campus.name}`}
+          />
+        </div>
         <label className="block md:col-span-2">
           <span className="label">Anything you would like to ask (optional)</span>
-          <textarea className="field min-h-[110px]" value={f.note} onChange={up('note')} />
+          <textarea className="field min-h-[110px]" value={f.note} onChange={up('note')} maxLength={1000} />
         </label>
       </div>
-      {err && <p className="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{err}</p>}
+      {err && err !== 'fallback' && <p className="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{err}</p>}
+      {err === 'fallback' && (
+        <div className="mt-5 rounded-xl bg-gold-50 px-4 py-3 text-sm text-ink-900/80 ring-1 ring-gold-200" role="alert">
+          We could not send this right now. Send the same details on WhatsApp instead, or call {SITE.phone2Display}.
+          <button type="button" onClick={openWhatsApp} className="btn mt-3 flex w-full bg-[#25d366] text-white hover:bg-[#1fb857] sm:w-auto"><FaWhatsapp size={18} /> Send on WhatsApp</button>
+        </div>
+      )}
       <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-        <p className="text-sm text-ink-900/50">Your details go only to the school office, on WhatsApp.</p>
-        <button type="submit" className="btn-primary h-14 w-full px-7 text-base sm:h-auto sm:w-auto sm:py-3.5 sm:text-sm"><FaWhatsapp size={18} /> Send enquiry</button>
+        <p className="text-sm text-ink-900/50">Your details go only to the school office.</p>
+        <button type="submit" disabled={busy} className="btn-primary h-14 w-full px-7 text-base disabled:opacity-60 sm:h-auto sm:w-auto sm:py-3.5 sm:text-sm">
+          {busy ? 'Sending…' : <>Send enquiry <FiArrowRight /></>}
+        </button>
       </div>
     </form>
   );
