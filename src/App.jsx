@@ -18,6 +18,7 @@ const TransportPage = lazy(() => import('./pages/TransportPage'));
 const AchievementsPage = lazy(() => import('./pages/AchievementsPage'));
 const ShreeKrishnaUdairamsarPage = lazy(() => import('./pages/ShreeKrishnaUdairamsarPage'));
 const LittleKrishnaBikanerPage = lazy(() => import('./pages/LittleKrishnaBikanerPage'));
+const SchoolAppPage = lazy(() => import('./pages/SchoolAppPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -42,6 +43,7 @@ export default function App() {
             <Route path="/faculty" element={<FacultyPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/transport" element={<TransportPage />} />
+            <Route path="/school-app" element={<SchoolAppPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/shree-krishna-public-school-udairamsar" element={<ShreeKrishnaUdairamsarPage />} />
             <Route path="/little-krishna-public-school-bikaner" element={<LittleKrishnaBikanerPage />} />

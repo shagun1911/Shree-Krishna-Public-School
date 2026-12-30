@@ -27,6 +27,7 @@ export const pages = [
   { path: '/gallery', changefreq: 'weekly', priority: '0.7' },
   { path: '/events', changefreq: 'weekly', priority: '0.8' },
   { path: '/faculty', changefreq: 'monthly', priority: '0.8' },
+  { path: '/school-app', changefreq: 'monthly', priority: '0.8' },
   { path: '/shree-krishna-public-school-udairamsar', changefreq: 'monthly', priority: '0.95' },
   { path: '/little-krishna-public-school-bikaner', changefreq: 'monthly', priority: '0.95' },
 ];

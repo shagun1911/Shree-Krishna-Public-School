@@ -24,6 +24,7 @@ const COLS = [
       ['Transport', '/transport'],
       ['Events', '/events'],
       ['Gallery', '/gallery'],
+      ['School app', '/school-app'],
       ['Login', SITE.loginHref],
     ],
   },
