@@ -26,7 +26,7 @@ export const SITE = {
   get loginHref() { return this.appUrl ? `${this.appUrl}/login` : '/login'; },
   social: {
     facebook: 'https://www.facebook.com/skpsudairamsar/',
-    instagram: 'https://www.instagram.com/shreekrishnapublicschool/',
+    instagram: 'https://www.instagram.com/shree_krishna_publicudairamsar/',
     instagramLkps: 'https://www.instagram.com/lkpsenglishacademy/',
   },
 };
