@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import FloatingContact from './components/FloatingContact';
@@ -25,7 +25,7 @@ const Fallback = () => <div className="min-h-[70vh] bg-ink-950" />;
 
 export default function App() {
   return (
-    <Router>
+    <>
       <ScrollToTop />
       <Header />
       <main id="main-content" className="overflow-x-clip">
@@ -51,6 +51,6 @@ export default function App() {
       </main>
       <Footer />
       <FloatingContact />
-    </Router>
+    </>
   );
 }

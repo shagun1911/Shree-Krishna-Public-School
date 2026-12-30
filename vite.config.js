@@ -27,6 +27,7 @@ export default defineConfig(({ mode }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
   return {
     plugins: [react(), enquiryApi()],
+    ssr: { noExternal: ['react-icons'] }, // its files can't be loaded by Node as they are
     server: {
       port: 3000,
       open: true,

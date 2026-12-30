@@ -157,11 +157,15 @@ export const ICONS = {
 };
 
 /* ---------- Per-page title, description and canonical ---------- */
+/** While building, the page being rendered leaves its title and description here (see entry-server.jsx). */
+export const seoOf = { current: null };
+
 export function useSeo({ title, description, path = '/' }) {
+  const full = title ? `${title} | ${SITE.name}` : `${SITE.name}, Udairamsar & Bikaner | RBSE School since 2004`;
+  const url = SITE.url + path;
+  if (import.meta.env.SSR) seoOf.current = { title: full, description, url };
   useEffect(() => {
-    const full = title ? `${title} | ${SITE.name}` : `${SITE.name}, Udairamsar & Bikaner | RBSE School since 2004`;
     document.title = full;
-    const url = SITE.url + (path === '/' ? '/' : path);
     const set = (sel, attr, val, create) => {
       let el = document.head.querySelector(sel);
       if (!el) {
@@ -178,5 +182,5 @@ export function useSeo({ title, description, path = '/' }) {
     set('meta[property="og:title"]', 'content', full, { tag: 'meta', attrs: { property: 'og:title' } });
     set('meta[property="og:url"]', 'content', url, { tag: 'meta', attrs: { property: 'og:url' } });
     set('link[rel="canonical"]', 'href', url, { tag: 'link', attrs: { rel: 'canonical' } });
-  }, [title, description, path]);
+  }, [full, description, url]);
 }

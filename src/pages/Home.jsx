@@ -15,10 +15,13 @@ function Hero() {
       <div className="container relative grid items-center gap-10 pb-10 pt-28 md:gap-14 md:pb-16 md:pt-40 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-48">
         <div className="lg:col-span-6 xl:col-span-6">
           <p className="eyebrow eyebrow-light animate-fade-up">Udairamsar · Bikaner · Since {SITE.founded}</p>
-          <h1 className="mt-5 animate-fade-up text-[2.5rem] font-medium leading-[1.04] sm:text-6xl md:mt-6 xl:text-[4.6rem]" style={{ animationDelay: '80ms' }}>
-            Rooted in values,
-            <br />
-            <em className="font-normal text-gold-300">proven by results.</em>
+          <h1 className="mt-4 animate-fade-up font-medium" style={{ animationDelay: '80ms' }}>
+            <span className="block text-xl leading-snug text-gold-300 sm:text-2xl">{SITE.name}, Udairamsar</span>{' '}
+            <span className="mt-3 block text-[2.5rem] leading-[1.04] sm:text-6xl md:mt-4 xl:text-[4.6rem]">
+              Rooted in values,
+              <br />
+              <em className="font-normal text-gold-300">proven by results.</em>
+            </span>
           </h1>
           <p className="mt-5 max-w-xl animate-fade-up text-base leading-relaxed text-white/70 md:mt-7 md:text-lg" style={{ animationDelay: '160ms' }}>
             For more than twenty years Shree Krishna Public School has given the children of Udairamsar and Bikaner a

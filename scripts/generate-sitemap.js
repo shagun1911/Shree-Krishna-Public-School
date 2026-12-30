@@ -15,7 +15,7 @@ const BASE_URL = 'https://www.shreekrishnaschools.com';
 // lastmod in sitemap format (YYYY-MM-DD)
 const lastMod = new Date().toISOString().slice(0, 10);
 
-const pages = [
+export const pages = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/about', changefreq: 'monthly', priority: '0.9' },
   { path: '/admissions', changefreq: 'weekly', priority: '0.95' },
