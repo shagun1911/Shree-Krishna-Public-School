@@ -3,7 +3,7 @@
  * description and address, so Google and WhatsApp read it without running JavaScript.
  * Unknown addresses get 404.html with a real 404 status.
  */
-import { readFileSync, rmSync, writeFileSync } from 'fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { pages } from './generate-sitemap.js';
@@ -36,11 +36,12 @@ async function write(path, file, { noindex = false } = {}) {
   // Only the homepage shows the big photo that index.html loads early.
   if (path !== '/') out = swap(out, /\s*<link rel="preload" as="image"[^>]*>/, '');
   out = swap(out, /<div id="root"><\/div>/, `<div id="root">${html}</div>`);
+  mkdirSync(dirname(join(dist, file)), { recursive: true });
   writeFileSync(join(dist, file), out);
 }
 
-for (const { path } of pages) await write(path, path === '/' ? 'index.html' : `${path.slice(1)}.html`);
-await write('/login', 'login.html', { noindex: true });
+for (const { path } of pages) await write(path, path === '/' ? 'index.html' : `${path.slice(1)}/index.html`);
+await write('/login', 'login/index.html', { noindex: true });
 await write('/no-such-page', '404.html', { noindex: true });
 rmSync(join(root, 'dist-ssr'), { recursive: true, force: true });
 console.log(`Wrote ${pages.length + 2} pages`);
