@@ -100,11 +100,6 @@
 /* Keep anchored sections clear of the fixed header */
 [id] { scroll-margin-top: 88px; }
 
-/* Room for the phone action bar */
-@media (max-width: 767px) {
-  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
-}
-
 /* Horizontal swipe rows on phones */
 .rail {
   @apply -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2;
